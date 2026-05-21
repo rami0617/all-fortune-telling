@@ -1,5 +1,15 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# AI 에이전트를 위한 'Fortune-UX' 프로젝트 가이드라인
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+## 1. 역할 분담 (Subagents Role)
+- @SajuAgent: 만세력 데이터 및 생애 주기(대운/세운) 분석 담당
+- @PsychologyAgent: MBTI, 별자리, 혈액형 데이터 매핑 및 성격 융합 분석 담당
+- @FrontendAgent: Tailwind CSS와 TypeScript 기반의 Next.js 컴포넌트 구현 담당
+
+## 2. 데이터 및 아키텍처 원칙
+- 사주 계산 로직은 복잡하므로, 프론트엔드 단독 계산 대신 공공 API나 백엔드 모크 데이터를 활용할 것.
+- MBTI(16가지), 별자리(12가지), 혈액형(4가지)은 정적 매핑 테이블(Static Mapping Table)을 프론트엔드 내부 상수로 관리할 것.
+- **방어적 디자인(Defensive Design):** 입력값(생년월일시, MBTI 선택 등)이 누락되거나 잘못된 형식일 때의 예외 처리를 철저히 할 것.
+
+## 3. UI/UX 컨벤션
+- 결과 페이지는 '성격 유추', '생애 주기별 조언', '인간관계 팁'을 스크롤이나 탭(Tab) 구조로 명확히 분리할 것.
+- 운세 서비스 특성상 신비롭고 차분한 다크 모드(디폴트) 스타일을 Tailwind 테마로 적용할 것.
